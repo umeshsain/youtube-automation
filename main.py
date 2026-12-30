@@ -34,7 +34,7 @@ print("A2 Photo ban gayi")
 subprocess.run(["ffmpeg","-y","-loop","1","-i","bg.jpg","-i","voice.mp3",
     "-c:v","libx264","-tune","stillimage","-c:a","aac","-b:a","192k",
 
-    "-pix_fmt","yuv420p","-shortest","video.mp4"], check=true)
+    "-pix_fmt","yuv420p","-shortest","video.mp4"], check=True)
 print("A3 Video ban gaya")
 
 creds = Credentials(None, refresh_token=os.environ["YOUTUBE_REFRESH_TOKEN"],
