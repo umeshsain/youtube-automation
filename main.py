@@ -11,7 +11,7 @@ r = requests.post(
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
     headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
     json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=60)
-script = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+print(r.text); script = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
 print(topic); print(script)
 
 async def speak():
