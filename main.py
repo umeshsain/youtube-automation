@@ -17,6 +17,7 @@ print(topic); print(script)
 async def speak():
     await edge_tts.Communicate(script, "hi-IN-SwaraNeural").save("voice.mp3")
 asyncio.run(speak())
+print("A1 Awaaz ban gayi")
 
 img = Image.new("RGB", (1080, 1920), (20, 20, 60))
 d = ImageDraw.Draw(img)
@@ -28,10 +29,13 @@ y = 700
 for line in textwrap.wrap(topic, 18):
     d.text((540, y), line, font=font, fill="white", anchor="mm"); y += 90
 img.save("bg.jpg")
+print("A2 Photo ban gayi")
 
 subprocess.run(["ffmpeg","-y","-loop","1","-i","bg.jpg","-i","voice.mp3",
     "-c:v","libx264","-tune","stillimage","-c:a","aac","-b:a","192k",
-    "-pix_fmt","yuv420p","-shortest","video.mp4"], check=True)
+
+    "-pix_fmt","yuv420p","-shortest","video.mp4"], check=true)
+print("A3 Video ban gaya")
 
 creds = Credentials(None, refresh_token=os.environ["YOUTUBE_REFRESH_TOKEN"],
     token_uri="https://oauth2.googleapis.com/token",
