@@ -8,7 +8,7 @@ from googleapiclient.http import MediaFileUpload
 topic = random.choice(open("topics.txt", encoding="utf-8").read().strip().splitlines())
 prompt = f"Hindi me 120 shabdon ki chhoti motivational script likho is vishay par: {topic}. Sirf script likho, koi heading nahi."
 r = requests.post(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
     headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
     json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=60)
 print(r.text); script = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
