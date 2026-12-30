@@ -36,7 +36,7 @@ subprocess.run(["ffmpeg","-y","-loop","1","-i","bg.jpg","-i","voice.mp3",
 
     "-pix_fmt","yuv420p","-shortest","video.mp4"], check=True)
 print("A3 Video ban gaya")
-
+print("A4 Upload shuru", flush=True)
 creds = Credentials(None, refresh_token=os.environ["YOUTUBE_REFRESH_TOKEN"],
     token_uri="https://oauth2.googleapis.com/token",
     client_id=os.environ["YOUTUBE_CLIENT_ID"],
