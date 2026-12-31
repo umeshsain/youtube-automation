@@ -7,7 +7,7 @@ client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 prompt = """Ek Hindi motivational YouTube Shorts script likho, 70-90 shabdon me, Devanagari me.
 Pehli line me bada hook ho jo sunne wale ko rok le. Sirf script likho, koi heading nahi.
 Script ke baad nayi line me likho: SEARCH: aur uske aage 2-3 English shabd jo is topic ki video clip dhundne ke kaam aaye, jaise SEARCH: sunrise mountain"""
-r = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+r = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
 text = r.text.strip()
 script = text
 query = "success motivation"
