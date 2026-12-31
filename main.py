@@ -15,7 +15,7 @@ print(r.text); script = r.json()["candidates"][0]["content"]["parts"][0]["text"]
 print(topic); print(script)
 
 async def speak():
-    await edge_tts.Communicate(script, "hi-IN-SwaraNeural").save("voice.mp3")
+    await edge_tts.Communicate(script, "hi-IN-MadhurNeural").save("voice.mp3")
 asyncio.run(speak())
 print("A1 Awaaz ban gayi")
 
