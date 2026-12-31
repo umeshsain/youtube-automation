@@ -26,7 +26,7 @@ try:
 except:
     font = ImageFont.load_default()
 y = 700
-for line in textwrap.wrap(topic, 18):
+for line in textwrap.wrap (script[:90],18):
     d.text((540, y), line, font=font, fill="white", anchor="mm"); y += 90
 img.save("bg.jpg")
 print("A2 Photo ban gayi")
@@ -43,7 +43,7 @@ creds = Credentials(None, refresh_token=os.environ["YOUTUBE_REFRESH_TOKEN"],
     client_secret=os.environ["YOUTUBE_CLIENT_SECRET"])
 yt = build("youtube", "v3", credentials=creds)
 yt.videos().insert(part="snippet,status", body={
-    "snippet": {"title": topic + " #shorts", "description": script + "\n#shorts #motivation #hindi",
+    "snippet": {"title": script[:60]+ " #shorts", "description": script + "\n#shorts #motivation #hindi",
                 "categoryId": "22"},
     "status": {"privacyStatus": "public"}},
     media_body=MediaFileUpload("video.mp4", resumable=True)).execute()
