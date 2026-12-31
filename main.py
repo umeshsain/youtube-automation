@@ -5,8 +5,8 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-topic = random.choice(open("topics.txt", encoding="utf-8").read().strip().splitlines())
-prompt = f"Hindi me 120 shabdon ki chhoti motivational script likho is vishay par: {topic}. Sirf script likho, koi heading nahi."
+topic = "koi ek viral topic jo YouTube Shorts par zyada views aur comments laaye, har baar bilkul naya"
+prompt = "Hindi me 120 shabdon ki viral YouTube Shorts script likho. Pehle khud ek naya trending topic chuno jo zyada views aur comments laaye, har baar pichle se bilkul alag. Pehli line me aisa hook ho jo 2 second me roke. Aakhir me ek sawal puchho jiska jawab log comment me dein. Sirf script likho, title ya hashtag nahi."
 r = requests.post(
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
     headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
