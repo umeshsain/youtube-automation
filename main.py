@@ -96,8 +96,8 @@ print("VIDEO READY")
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 from google.oauth2.credentials import Credentials
-creds = Credentials(token=None, refresh_token=os.environ["YT_REFRESH_TOKEN"],
-    client_id=os.environ["YT_CLIENT_ID"], client_secret=os.environ["YT_CLIENT_SECRET"],
+creds = Credentials(token=None, refresh_token=os.environ["YOUTUBE_REFRESH_TOKEN"],
+    client_id=os.environ["YOUTUBE_CLIENT_ID"], client_secret=os.environ["YOUTUBE_CLIENT_SECRET"],
     token_uri="https://oauth2.googleapis.com/token")
 yt = build("youtube","v3",credentials=creds)
 title = script.split("।")[0][:80] + " #shorts #motivation"
