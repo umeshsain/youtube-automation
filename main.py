@@ -18,7 +18,13 @@ if "SEARCH:" in text:
 print(script)
 print("CLIP SEARCH:", query)
 
-asyncio.run(edge_tts.Communicate(script, "hi-IN-MadhurNeural", rate="+5%").save("voice.mp3"))
+for attempt, voice in enumerate(["hi-IN-MadhurNeural"]*3 + ["hi-IN-SwaraNeural"]):
+    try:
+        asyncio.run(edge_tts.Communicate(script, voice, rate="+5%").save("voice.mp3"))
+        break
+    except Exception as e:
+        print("VOICE RETRY", attempt, e)
+        import time; time.sleep(15)
 dur = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0","voice.mp3"]).decode().strip())
 print("DURATION:", dur)
 
